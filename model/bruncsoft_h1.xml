@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mujoco model="bruncsoft_h1">
+  <compiler angle="degree" autolimits="true" meshdir="assets"/>
+  <option timestep="0.002" integrator="implicitfast" gravity="0 0 -9.81"/>
+  <visual>
+    <headlight diffuse="0.6 0.6 0.6" ambient="0.35 0.35 0.35" specular="0.2 0.2 0.2"/>
+    <rgba haze="0.15 0.17 0.2 1"/>
+    <global azimuth="140" elevation="-20" offwidth="1280" offheight="1280"/>
+  </visual>
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.55 0.62 0.72" rgb2="0.12 0.14 0.18" width="512" height="512"/>
+    <texture name="grid" type="2d" builtin="checker" rgb1="0.22 0.24 0.28" rgb2="0.28 0.30 0.35" width="512" height="512"/>
+    <material name="grid" texture="grid" texrepeat="12 12" reflectance="0.1"/>
+    <material name="shell" rgba="0.82 0.84 0.88 1" reflectance="0.25"/>
+    <material name="head" rgba="0.93 0.94 0.96 1" reflectance="0.3"/>
+    <material name="visor" rgba="0.08 0.09 0.11 1" reflectance="0.4"/>
+    <material name="accent" rgba="0.0 0.44 0.89 1" reflectance="0.3"/>
+    <material name="skin" rgba="0.86 0.87 0.9 1"/>
+    <material name="tray" rgba="0.06 0.06 0.07 1" reflectance="0.05"/>
+    <material name="rubber" rgba="0.10 0.10 0.12 1"/>
+    <material name="platform" rgba="0.20 0.21 0.24 1" reflectance="0.15"/>
+    <material name="lens" rgba="0.15 0.6 0.9 1" reflectance="0.6"/>
+    <material name="charger" rgba="0.85 0.85 0.88 1" reflectance="0.5"/>
+  </asset>
+  <default>
+    <geom solref="0.01 1" solimp="0.9 0.95 0.001"/>
+    <joint damping="0.8" armature="0.01"/>
+    <default class="visual">
+      <geom contype="0" conaffinity="0" group="2" material="shell"/>
+    </default>
+    <default class="collision">
+      <geom contype="1" conaffinity="1" group="3"/>
+    </default>
+    <default class="act">
+      <position kp="40" ctrlrange="-3.2 3.2"/>
+    </default>
+  </default>
+  <worldbody>
+    <light name="top" pos="0 0 3" dir="0 0 -1" directional="true" diffuse="0.7 0.7 0.7"/>
+    <light name="side" pos="2 -1 2.4" dir="-0.6 0.3 -0.7" diffuse="0.4 0.4 0.45"/>
+    <geom name="floor" type="plane" size="0 0 0.05" material="grid" contype="1" conaffinity="1"/>
+    <body name="chassis" pos="0 0 0.13">
+      <freejoint name="root"/>
+      <geom class="collision" type="box" size="0.24 0.18 0.06" material="platform"/>
+      <geom class="visual" type="box" size="0.25 0.19 0.02" pos="0 0 0.06" material="shell"/>
+      <site name="base_imu" pos="0 0 0" size="0.01" group="4"/>
+      <body name="torso" pos="0 0 0.20">
+        <geom class="visual" type="box" size="0.13 0.16 0.10" pos="0 0 0.06" material="shell"/>
+        <geom class="visual" type="capsule" fromto="0 0 0.12 0 0 0.56" size="0.11" material="shell"/>
+        <geom class="visual" type="box" size="0.16 0.18 0.06" pos="0 0 0.60" material="accent"/>
+        <site name="chest_imu" pos="0 0 0.4" size="0.01" group="4"/>
+        <body name="head" pos="0 0 0.74">
+          <joint name="neck_yaw" axis="0 0 1" range="-80 80"/>
+          <joint name="neck_pitch" axis="0 1 0" range="-30 40"/>
+          <geom class="visual" type="capsule" fromto="0 0 -0.14 0 0 0.05" size="0.035" material="shell"/>
+          <geom class="visual" type="sphere" size="0.095" pos="0 0 0.13" material="head"/>
+          <geom class="visual" type="box" size="0.085 0.06 0.028" pos="0.03 0 0.135" material="visor"/>
+          <camera name="eye_left" pos="0.09 0.04 0.135" euler="90 0 90" fovy="70"/>
+          <camera name="eye_right" pos="0.09 -0.04 0.135" euler="90 0 90" fovy="70"/>
+          <geom class="visual" type="sphere" size="0.012" pos="0.095 0.04 0.135" material="lens"/>
+          <geom class="visual" type="sphere" size="0.012" pos="0.095 -0.04 0.135" material="lens"/>
+          <site name="head_imu" pos="0 0 0.13" size="0.01" group="4"/>
+        </body>
+        <body name="r_upper_arm" pos="0 -0.20 0.62">
+          <joint name="r_shoulder_pitch" axis="0 1 0" range="-150 60"/>
+          <joint name="r_shoulder_roll" axis="1 0 0" range="-90 20"/>
+          <joint name="r_shoulder_yaw" axis="0 0 1" range="-90 90"/>
+          <geom class="visual" type="capsule" fromto="0 0 0 0 0 -0.26" size="0.035" material="shell"/>
+          <body name="r_forearm" pos="0 0 -0.26">
+            <joint name="r_elbow" axis="0 1 0" range="0 145"/>
+            <geom class="visual" type="capsule" fromto="0 0 0 0 0 -0.24" size="0.03" material="shell"/>
+            <body name="r_wrist" pos="0 0 -0.24">
+              <joint name="wrist_pitch" axis="0 1 0" range="-70 70"/>
+              <joint name="wrist_yaw" axis="1 0 0" range="-25 25"/>
+              <joint name="wrist_roll" axis="0 0 1" range="-90 90"/>
+              <geom class="visual" type="capsule" fromto="0 0 0 0 0 0.02" size="0.022" material="accent"/>
+              <body name="r_palm" pos="0 0 0.02">
+                <geom class="visual" type="box" size="0.035 0.014 0.022" pos="0 0 0.012" material="skin"/>
+                <site name="palm_touch" type="box" size="0.033 0.013 0.02" pos="0 0 0.012" group="4"/>
+                <body name="index_prox" pos="0.018 0 0.028" euler="0 0 0">
+                  <joint name="index_abd" axis="1 0 0" range="-18 18"/>
+                  <joint name="index_mcp" axis="0 1 0" range="-10 90"/>
+                  <geom class="visual" type="capsule" fromto="0 0 0 0 0 0.04" size="0.008"/>
+                  <body name="index_middle" pos="0 0 0.04">
+                    <joint name="index_pip" axis="0 1 0" range="0 100"/>
+                    <geom class="visual" type="capsule" fromto="0 0 0 0 0 0.026" size="0.007200000000000001"/>
+                    <body name="index_distal" pos="0 0 0.026">
+                      <joint name="index_dip" axis="0 1 0" range="0 80"/>
+                      <geom class="visual" type="capsule" fromto="0 0 0 0 0 0.02" size="0.0068"/>
+                      <site name="tip_index" pos="0 0 0.02" size="0.007" group="4"/>
+                    </body>
+                  </body>
+                </body>
+                <body name="middle_prox" pos="0.006 0 0.030" euler="0 0 0">
+                  <joint name="middle_abd" axis="1 0 0" range="-18 18"/>
+                  <joint name="middle_mcp" axis="0 1 0" range="-10 90"/>
+                  <geom class="visual" type="capsule" fromto="0 0 0 0 0 0.045" size="0.008"/>
+                  <body name="middle_middle" pos="0 0 0.045">
+                    <joint name="middle_pip" axis="0 1 0" range="0 100"/>
+                    <geom class="visual" type="capsule" fromto="0 0 0 0 0 0.03" size="0.007200000000000001"/>
+                    <body name="middle_distal" pos="0 0 0.03">
+                      <joint name="middle_dip" axis="0 1 0" range="0 80"/>
+                      <geom class="visual" type="capsule" fromto="0 0 0 0 0 0.022" size="0.0068"/>
+                      <site name="tip_middle" pos="0 0 0.022" size="0.007" group="4"/>
+                    </body>
+                  </body>
+                </body>
+                <body name="palm_ulnar" pos="-0.020 0 0.006">
+                  <joint name="palm_arch" axis="0 0 1" range="0 25"/>
+                  <geom class="visual" type="box" size="0.014 0.010 0.012" pos="0 0 0.006"/>
+                  <body name="ring_meta" pos="-0.006 0 0.016">
+                    <joint name="ring_cmc" axis="0 1 0" range="0 15"/>
+                    <geom class="visual" type="capsule" fromto="0 0 0 0 0 0.014" size="0.008"/>
+                    <body name="ring_prox" pos="0 0 0.014" euler="0 0 0">
+                      <joint name="ring_abd" axis="1 0 0" range="-18 18"/>
+                      <joint name="ring_mcp" axis="0 1 0" range="-10 90"/>
+                      <geom class="visual" type="capsule" fromto="0 0 0 0 0 0.042" size="0.008"/>
+                      <body name="ring_middle" pos="0 0 0.042">
+                        <joint name="ring_pip" axis="0 1 0" range="0 100"/>
+                        <geom class="visual" type="capsule" fromto="0 0 0 0 0 0.028" size="0.007200000000000001"/>
+                        <body name="ring_distal" pos="0 0 0.028">
+                          <joint name="ring_dip" axis="0 1 0" range="0 80"/>
+                          <geom class="visual" type="capsule" fromto="0 0 0 0 0 0.02" size="0.0068"/>
+                          <site name="tip_ring" pos="0 0 0.02" size="0.007" group="4"/>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                  <body name="little_meta" pos="-0.018 0 0.012">
+                    <joint name="little_cmc" axis="0 1 0" range="0 22"/>
+                    <geom class="visual" type="capsule" fromto="0 0 0 0 0 0.012" size="0.0075"/>
+                    <body name="little_prox" pos="0 0 0.012" euler="0 0 0">
+                      <joint name="little_abd" axis="1 0 0" range="-18 18"/>
+                      <joint name="little_mcp" axis="0 1 0" range="-10 90"/>
+                      <geom class="visual" type="capsule" fromto="0 0 0 0 0 0.035" size="0.008"/>
+                      <body name="little_middle" pos="0 0 0.035">
+                        <joint name="little_pip" axis="0 1 0" range="0 100"/>
+                        <geom class="visual" type="capsule" fromto="0 0 0 0 0 0.022" size="0.007200000000000001"/>
+                        <body name="little_distal" pos="0 0 0.022">
+                          <joint name="little_dip" axis="0 1 0" range="0 80"/>
+                          <geom class="visual" type="capsule" fromto="0 0 0 0 0 0.018" size="0.0068"/>
+                          <site name="tip_little" pos="0 0 0.018" size="0.007" group="4"/>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+                <body name="thumb_meta" pos="0.030 0 0.004" euler="0 45 -30">
+                  <joint name="thumb_cmc_abd" axis="0 0 1" range="-45 15"/>
+                  <joint name="thumb_cmc_flex" axis="0 1 0" range="-10 55"/>
+                  <geom class="visual" type="capsule" fromto="0 0 0 0 0 0.034" size="0.009"/>
+                  <body name="thumb_prox" pos="0 0 0.034">
+                    <joint name="thumb_mcp_flex" axis="0 1 0" range="0 60"/>
+                    <joint name="thumb_mcp_abd" axis="1 0 0" range="-20 20"/>
+                    <geom class="visual" type="capsule" fromto="0 0 0 0 0 0.032" size="0.0081"/>
+                    <body name="thumb_distal" pos="0 0 0.030">
+                      <joint name="thumb_ip" axis="0 1 0" range="0 80"/>
+                      <geom class="visual" type="capsule" fromto="0 0 0 0 0 0.028" size="0.0072"/>
+                      <site name="tip_thumb" pos="0 0 0.028" size="0.008" group="4"/>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+        <body name="l_upper_arm" pos="0 0.20 0.62">
+          <joint name="l_shoulder_pitch" axis="0 1 0" range="-150 60"/>
+          <joint name="l_shoulder_roll" axis="1 0 0" range="-20 90"/>
+          <joint name="l_shoulder_yaw" axis="0 0 1" range="-90 90"/>
+          <geom class="visual" type="capsule" fromto="0 0 0 0 0 -0.26" size="0.035" material="shell"/>
+          <body name="l_forearm" pos="0 0 -0.26">
+            <joint name="l_elbow" axis="0 1 0" range="0 145"/>
+            <geom class="visual" type="capsule" fromto="0 0 0 0 0 -0.24" size="0.03" material="shell"/>
+            <geom class="visual" type="capsule" fromto="0 0 -0.24 0 0 -0.30" size="0.022" material="accent"/>
+            <body name="l_tray" pos="0 0 -0.14" euler="0 0 0">
+              <geom class="visual" type="box" size="0.1 0.075 0.004" pos="0 0 0" material="tray"/>
+              <geom class="visual" type="box" size="0.004 0.075 0.025" pos="0.1 0 0.025" material="tray"/>
+              <geom class="visual" type="box" size="0.004 0.075 0.025" pos="-0.1 0 0.025" material="tray"/>
+              <geom class="visual" type="box" size="0.1 0.004 0.025" pos="0 0.075 0.025" material="tray"/>
+              <geom class="visual" type="box" size="0.1 0.004 0.025" pos="0 -0.075 0.025" material="tray"/>
+              <site name="tray_touch" type="box" size="0.1 0.075 0.01" pos="0 0 0.01" group="4"/>
+            </body>
+          </body>
+        </body>
+      </body>
+      <geom class="visual" type="cylinder" size="0.037 0.15" pos="0.1 0.11 -0.14" material="platform"/>
+      <body name="leg_fl" pos="0.1 0.11 0">
+        <joint name="leg_fl_ext" type="slide" axis="0 0 -1" range="0 0.46"/>
+        <geom class="visual" type="capsule" fromto="0 0 0.30 0 0 -0.10" size="0.024" material="accent"/>
+        <camera name="cam_fl" pos="0.045 0 -0.06" euler="90 0 90" fovy="75"/>
+        <geom class="visual" type="sphere" size="0.011" pos="0.05 0 -0.06" material="lens"/>
+        <body name="foot_fl" pos="0 0 -0.10">
+          <geom class="collision" type="box" size="0.055 0.04 0.02" material="rubber"/>
+          <site name="foot_fl_touch" type="box" size="0.055 0.04 0.02" group="4"/>
+        </body>
+      </body>
+      <geom class="visual" type="cylinder" size="0.037 0.15" pos="0.1 -0.11 -0.14" material="platform"/>
+      <body name="leg_fr" pos="0.1 -0.11 0">
+        <joint name="leg_fr_ext" type="slide" axis="0 0 -1" range="0 0.46"/>
+        <geom class="visual" type="capsule" fromto="0 0 0.30 0 0 -0.10" size="0.024" material="accent"/>
+        <camera name="cam_fr" pos="0.045 0 -0.06" euler="90 0 90" fovy="75"/>
+        <geom class="visual" type="sphere" size="0.011" pos="0.05 0 -0.06" material="lens"/>
+        <body name="foot_fr" pos="0 0 -0.10">
+          <geom class="collision" type="box" size="0.055 0.04 0.02" material="rubber"/>
+          <site name="foot_fr_touch" type="box" size="0.055 0.04 0.02" group="4"/>
+        </body>
+      </body>
+      <geom class="visual" type="cylinder" size="0.037 0.15" pos="-0.1 0.11 -0.14" material="platform"/>
+      <body name="leg_bl" pos="-0.1 0.11 0">
+        <joint name="leg_bl_ext" type="slide" axis="0 0 -1" range="0 0.46"/>
+        <geom class="visual" type="capsule" fromto="0 0 0.30 0 0 -0.10" size="0.024" material="accent"/>
+        <camera name="cam_bl" pos="-0.045 0 -0.06" euler="90 0 -90" fovy="75"/>
+        <geom class="visual" type="sphere" size="0.011" pos="-0.05 0 -0.06" material="lens"/>
+        <body name="foot_bl" pos="0 0 -0.10">
+          <geom class="collision" type="box" size="0.055 0.04 0.02" material="rubber"/>
+          <site name="foot_bl_touch" type="box" size="0.055 0.04 0.02" group="4"/>
+        </body>
+      </body>
+      <geom class="visual" type="cylinder" size="0.037 0.15" pos="-0.1 -0.11 -0.14" material="platform"/>
+      <body name="leg_br" pos="-0.1 -0.11 0">
+        <joint name="leg_br_ext" type="slide" axis="0 0 -1" range="0 0.46"/>
+        <geom class="visual" type="capsule" fromto="0 0 0.30 0 0 -0.10" size="0.024" material="accent"/>
+        <camera name="cam_br" pos="-0.045 0 -0.06" euler="90 0 -90" fovy="75"/>
+        <geom class="visual" type="sphere" size="0.011" pos="-0.05 0 -0.06" material="lens"/>
+        <body name="foot_br" pos="0 0 -0.10">
+          <geom class="collision" type="box" size="0.055 0.04 0.02" material="rubber"/>
+          <site name="foot_br_touch" type="box" size="0.055 0.04 0.02" group="4"/>
+        </body>
+      </body>
+      <body name="wheel_fl" pos="0.2 0.19 -0.02">
+        <joint name="wheel_fl" axis="0 1 0"/>
+        <geom class="collision" type="cylinder" size="0.11 0.035" euler="90 0 0" material="rubber" friction="1.4 0.02 0.001"/>
+      </body>
+      <body name="wheel_fr" pos="0.2 -0.19 -0.02">
+        <joint name="wheel_fr" axis="0 1 0"/>
+        <geom class="collision" type="cylinder" size="0.11 0.035" euler="90 0 0" material="rubber" friction="1.4 0.02 0.001"/>
+      </body>
+      <body name="wheel_bl" pos="-0.2 0.19 -0.02">
+        <joint name="wheel_bl" axis="0 1 0"/>
+        <geom class="collision" type="cylinder" size="0.11 0.035" euler="90 0 0" material="rubber" friction="1.4 0.02 0.001"/>
+      </body>
+      <body name="wheel_br" pos="-0.2 -0.19 -0.02">
+        <joint name="wheel_br" axis="0 1 0"/>
+        <geom class="collision" type="cylinder" size="0.11 0.035" euler="90 0 0" material="rubber" friction="1.4 0.02 0.001"/>
+      </body>
+      <body name="charger_dock" pos="0.10 0.15 -0.12">
+        <geom class="visual" type="cylinder" size="0.024 0.006" euler="90 0 0" pos="0 0.01 0" material="charger"/>
+        <geom class="visual" type="cylinder" size="0.014 0.007" euler="90 0 0" pos="0 0.016 0" material="lens"/>
+        <site name="charge_site" pos="0 0.02 0" size="0.01" group="4"/>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="a_index_abd" joint="index_abd" kp="36" kv="1.8"/>
+    <position name="a_index_mcp" joint="index_mcp" kp="36" kv="1.8"/>
+    <position name="a_index_pip" joint="index_pip" kp="36" kv="1.8"/>
+    <position name="a_index_dip" joint="index_dip" kp="36" kv="1.8"/>
+    <position name="a_middle_abd" joint="middle_abd" kp="36" kv="1.8"/>
+    <position name="a_middle_mcp" joint="middle_mcp" kp="36" kv="1.8"/>
+    <position name="a_middle_pip" joint="middle_pip" kp="36" kv="1.8"/>
+    <position name="a_middle_dip" joint="middle_dip" kp="36" kv="1.8"/>
+    <position name="a_ring_abd" joint="ring_abd" kp="36" kv="1.8"/>
+    <position name="a_ring_mcp" joint="ring_mcp" kp="36" kv="1.8"/>
+    <position name="a_ring_pip" joint="ring_pip" kp="36" kv="1.8"/>
+    <position name="a_ring_dip" joint="ring_dip" kp="36" kv="1.8"/>
+    <position name="a_little_abd" joint="little_abd" kp="36" kv="1.8"/>
+    <position name="a_little_mcp" joint="little_mcp" kp="36" kv="1.8"/>
+    <position name="a_little_pip" joint="little_pip" kp="36" kv="1.8"/>
+    <position name="a_little_dip" joint="little_dip" kp="36" kv="1.8"/>
+    <position name="a_ring_cmc" joint="ring_cmc" kp="24" kv="1.2"/>
+    <position name="a_little_cmc" joint="little_cmc" kp="24" kv="1.2"/>
+    <position name="a_palm_arch" joint="palm_arch" kp="24" kv="1.2"/>
+    <position name="a_thumb_cmc_abd" joint="thumb_cmc_abd" kp="36" kv="1.8"/>
+    <position name="a_thumb_cmc_flex" joint="thumb_cmc_flex" kp="36" kv="1.8"/>
+    <position name="a_thumb_mcp_flex" joint="thumb_mcp_flex" kp="36" kv="1.8"/>
+    <position name="a_thumb_mcp_abd" joint="thumb_mcp_abd" kp="36" kv="1.8"/>
+    <position name="a_thumb_ip" joint="thumb_ip" kp="36" kv="1.8"/>
+    <position name="a_wrist_pitch" joint="wrist_pitch" kp="72" kv="3.6"/>
+    <position name="a_wrist_yaw" joint="wrist_yaw" kp="72" kv="3.6"/>
+    <position name="a_wrist_roll" joint="wrist_roll" kp="72" kv="3.6"/>
+    <position name="a_r_shoulder_pitch" joint="r_shoulder_pitch" kp="360" kv="18.0"/>
+    <position name="a_r_shoulder_roll" joint="r_shoulder_roll" kp="360" kv="18.0"/>
+    <position name="a_r_shoulder_yaw" joint="r_shoulder_yaw" kp="360" kv="18.0"/>
+    <position name="a_r_elbow" joint="r_elbow" kp="360" kv="18.0"/>
+    <position name="a_l_shoulder_pitch" joint="l_shoulder_pitch" kp="360" kv="18.0"/>
+    <position name="a_l_shoulder_roll" joint="l_shoulder_roll" kp="360" kv="18.0"/>
+    <position name="a_l_shoulder_yaw" joint="l_shoulder_yaw" kp="360" kv="18.0"/>
+    <position name="a_l_elbow" joint="l_elbow" kp="360" kv="18.0"/>
+    <position name="a_neck_yaw" joint="neck_yaw" kp="96" kv="4.8"/>
+    <position name="a_neck_pitch" joint="neck_pitch" kp="96" kv="4.8"/>
+    <position name="a_leg_fl_ext" joint="leg_fl_ext" kp="4800" kv="240.0"/>
+    <position name="a_leg_fr_ext" joint="leg_fr_ext" kp="4800" kv="240.0"/>
+    <position name="a_leg_bl_ext" joint="leg_bl_ext" kp="4800" kv="240.0"/>
+    <position name="a_leg_br_ext" joint="leg_br_ext" kp="4800" kv="240.0"/>
+    <motor name="drive_fl" joint="wheel_fl" gear="6" ctrlrange="-1 1"/>
+    <motor name="drive_fr" joint="wheel_fr" gear="6" ctrlrange="-1 1"/>
+    <motor name="drive_bl" joint="wheel_bl" gear="6" ctrlrange="-1 1"/>
+    <motor name="drive_br" joint="wheel_br" gear="6" ctrlrange="-1 1"/>
+  </actuator>
+  <sensor>
+    <accelerometer name="acc_base" site="base_imu"/>
+    <gyro name="gyro_base" site="base_imu"/>
+    <framequat name="orient_base" objtype="site" objname="base_imu"/>
+    <accelerometer name="acc_head" site="head_imu"/>
+    <gyro name="gyro_head" site="head_imu"/>
+    <touch name="touch_index" site="tip_index"/>
+    <jointpos name="pos_index_mcp" joint="index_mcp"/>
+    <touch name="touch_middle" site="tip_middle"/>
+    <jointpos name="pos_middle_mcp" joint="middle_mcp"/>
+    <touch name="touch_ring" site="tip_ring"/>
+    <jointpos name="pos_ring_mcp" joint="ring_mcp"/>
+    <touch name="touch_little" site="tip_little"/>
+    <jointpos name="pos_little_mcp" joint="little_mcp"/>
+    <touch name="touch_thumb" site="tip_thumb"/>
+    <touch name="touch_palm" site="palm_touch"/>
+    <touch name="touch_foot_fl" site="foot_fl_touch"/>
+    <touch name="touch_foot_fr" site="foot_fr_touch"/>
+    <touch name="touch_foot_bl" site="foot_bl_touch"/>
+    <touch name="touch_foot_br" site="foot_br_touch"/>
+  </sensor>
+</mujoco>

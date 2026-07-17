@@ -1,0 +1,44 @@
+Bruncsoft-H1 (Hybrid 1)
+Copyright (c) 2026 Viktor Brunclík. All rights reserved.
+
+SPDX-License-Identifier: CC-BY-NC-ND-4.0
+
+This work — including the MuJoCo model, the model builder, the design, and all
+accompanying documentation — is licensed under the
+
+    Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International
+    (CC BY-NC-ND 4.0)
+
+Full legal code: https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode
+Human-readable summary: https://creativecommons.org/licenses/by-nc-nd/4.0/
+
+------------------------------------------------------------------------------
+You are free to:
+
+  • Share — copy and redistribute the material in any medium or format.
+
+Under the following terms:
+
+  • Attribution (BY) — You MUST give appropriate credit to the author,
+    **Viktor Brunclík**, provide a link to this license, and indicate if any
+    changes were made. You may do so in any reasonable manner, but not in any
+    way that suggests the author endorses you or your use.
+
+  • NonCommercial (NC) — You may NOT use the material for commercial purposes.
+
+  • NoDerivatives (ND) — If you remix, transform, or build upon the material,
+    you may NOT distribute the modified material.
+
+  • No additional restrictions — You may not apply legal terms or technological
+    measures that legally restrict others from doing anything the license
+    permits.
+------------------------------------------------------------------------------
+
+In plain terms, per the author's wishes:
+
+  1. The author, Viktor Brunclík, MUST be credited in any use.
+  2. This work MUST NOT be used commercially.
+  3. This work MUST NOT be modified or used to create derivative works that are
+     then shared.
+
+This is not legal advice. The canonical legal code linked above governs.
